@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Menu Quán</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+  <h1 class="title">QUÁN CỦA MINH</h1>
+  <p class="subtitle">Menu đồ uống</p>
+</header>
+
+<div class="table-box">
+  <label>Chọn bàn:</label>
+  <select id="table">
+    <option>Bàn 1</option>
+    <option>Bàn 2</option>
+    <option>Bàn 3</option>
+  </select>
+</div>
+
+<div class="menu">
+
+  <div class="item">
+    <h3>Cà phê sữa</h3>
+    <p>20.000đ</p>
+    <button onclick="add('Cà phê sữa',20000)">Thêm</button>
+  </div>
+
+  <div class="item">
+    <h3>Trà đào</h3>
+    <p>25.000đ</p>
+    <button onclick="add('Trà đào',25000)">Thêm</button>
+  </div>
+
+  <div class="item">
+    <h3>Trà sữa</h3>
+    <p>30.000đ</p>
+    <button onclick="add('Trà sữa',30000)">Thêm</button>
+  </div>
+
+</div>
+
+<a href="cart.html" class="cart-btn">
+  🛒 Giỏ hàng <span id="cart-count">0</span>
+</a>
+
+<script src="script.js"></script>
+<script>
+window.addEventListener("pageshow", function(){
+  cart = JSON.parse(localStorage.getItem("cart")) || [];
+  updateCartCount();
+});
+</script>
+</body>
+</html>
